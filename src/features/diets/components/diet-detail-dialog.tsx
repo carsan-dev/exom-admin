@@ -20,6 +20,7 @@ import {
   type Meal,
 } from '../types'
 import { useDietNutritionalBadgeCatalogColors } from '../api'
+import { MediaImage } from '@/components/media/media-image'
 
 interface DietDetailDialogProps {
   diet: Diet | null
@@ -83,7 +84,7 @@ function MealRow({ meal, badgeColorMap }: { meal: Meal; badgeColorMap: Map<strin
         <div className="border-t border-border/40 px-3 pb-3 pt-2 space-y-2">
           {meal.image_url && (
             <div className="overflow-hidden rounded-md border border-border/50">
-              <img
+              <MediaImage
                 src={meal.image_url}
                 alt={meal.name}
                 className="h-40 w-full object-cover"

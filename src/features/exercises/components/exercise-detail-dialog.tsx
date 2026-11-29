@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog'
 import { Separator } from '@/components/ui/separator'
 import { getLevelBadgeClass, LEVEL_LABELS, type Exercise } from '../types'
+import { MediaVideo } from '@/components/media/media-video'
 
 interface ExerciseDetailDialogProps {
   exercise: Exercise | null
@@ -101,7 +102,7 @@ export function ExerciseDetailDialog({ exercise, open, onOpenChange, onEdit, onD
             <div className="space-y-1.5">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Vídeo</p>
               <div className="min-w-0 overflow-hidden rounded-lg border border-border/60 bg-muted">
-                <video
+                <MediaVideo
                   src={exercise.video_url}
                   controls
                   poster={exercise.thumbnail_url ?? undefined}

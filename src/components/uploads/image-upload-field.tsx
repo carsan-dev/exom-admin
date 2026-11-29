@@ -10,6 +10,7 @@ import {
   useDirectUploadFile,
   useUploadFile,
 } from '@/features/uploads/api'
+import { MediaImage } from '@/components/media/media-image'
 
 interface ImageUploadFieldProps {
   value: string
@@ -164,7 +165,7 @@ export function ImageUploadField({
       {value ? (
         <div className="min-w-0 space-y-2">
           <div className="relative min-w-0 overflow-hidden rounded-lg border border-border/60 bg-muted">
-            <img
+            <MediaImage
               src={previewUrl ?? previewOverrideUrl ?? value}
               alt={label}
               className="aspect-video max-h-56 w-full object-cover"
