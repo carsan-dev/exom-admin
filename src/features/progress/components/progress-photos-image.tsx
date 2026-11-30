@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Maximize2, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { MediaImage } from '@/components/media/media-image'
 
 interface ProgressPhotosImageProps {
   src: string
@@ -16,7 +17,7 @@ export function ProgressPhotosImage({ src, alt, enlarged, onEnlarge }: ProgressP
   const [loaded, setLoaded] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const container = useRef<HTMLDivElement>(null)
-  const image = <img key={attempt} src={src} alt={alt}
+  const image = <MediaImage key={attempt} src={src} alt={alt}
     onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
     className={enlarged ? 'max-h-[60svh] w-full object-contain' : 'aspect-[3/4] max-h-[34rem] w-full object-contain'} />
 

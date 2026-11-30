@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ImageIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { MediaImage } from '@/components/media/media-image'
 
 interface ExerciseThumbnailProps {
   name: string
@@ -28,7 +29,7 @@ export function ExerciseThumbnail({ name, url, className }: ExerciseThumbnailPro
   }
 
   return (
-    <img
+    <MediaImage
       src={url}
       alt={`Miniatura de ${name}`}
       loading="lazy"

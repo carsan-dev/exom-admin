@@ -1,6 +1,7 @@
 import * as React from 'react'
 import * as AvatarPrimitive from '@radix-ui/react-avatar'
 import { cn } from '@/lib/utils'
+import { useMediaFallback } from '@/components/media/use-media-fallback'
 
 const Avatar = React.forwardRef<
   React.ComponentRef<typeof AvatarPrimitive.Root>,
@@ -14,15 +15,38 @@ const Avatar = React.forwardRef<
 ))
 Avatar.displayName = AvatarPrimitive.Root.displayName
 
-const AvatarImage = React.forwardRef<
-  React.ComponentRef<typeof AvatarPrimitive.Image>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Image
-    ref={ref}
-    className={cn('aspect-square h-full w-full object-cover', className)}
-    {...props}
-  />
+type AvatarImageProps = React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
+type AvatarImageElement = React.ComponentRef<typeof AvatarPrimitive.Image>
+
+const AvatarImageInner = React.forwardRef<AvatarImageElement, AvatarImageProps>(
+  ({ className, src, onLoadingStatusChange, ...props }, ref) => {
+    // Avatars are presigned R2 URLs: fall back to the API when R2 is unreachable. The initials
+    // stay visible while it is decided, and an error is only reported once it is definitive.
+    const media = useMediaFallback<undefined>(src, {
+      onFinalError: () => onLoadingStatusChange?.('error'),
+    })
+    return (
+      <AvatarPrimitive.Image
+        ref={ref}
+        className={cn('aspect-square h-full w-full object-cover', className)}
+        {...props}
+        src={media.src}
+        onLoadingStatusChange={(status) => {
+          if (status === 'error') {
+            media.handleError()
+            return
+          }
+          if (status === 'loaded') media.handleLoad()
+          onLoadingStatusChange?.(status)
+        }}
+      />
+    )
+  }
+)
+AvatarImageInner.displayName = 'AvatarImageInner'
+
+const AvatarImage = React.forwardRef<AvatarImageElement, AvatarImageProps>((props, ref) => (
+  <AvatarImageInner key={props.src ?? ''} ref={ref} {...props} />
 ))
 AvatarImage.displayName = AvatarPrimitive.Image.displayName
 
