@@ -3,6 +3,8 @@ import { Upload, X, Play, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { canBypassVideoCompression, compressVideo } from '@/lib/video-compressor'
 import { getApiErrorMessage, useDirectUploadFile, useUploadFile } from '../api'
+import { isManagedUploadNetworkError, MAX_PROXY_UPLOAD_SIZE_BYTES } from '@/features/uploads/api'
+import { MediaVideo } from '@/components/media/media-video'
 
 interface VideoUploadFieldProps {
   value: string
@@ -17,7 +19,6 @@ const ACCEPTED_VIDEO_TYPES = ['video/mp4', 'video/quicktime', 'video/webm']
 const MAX_SOURCE_SIZE_BYTES = 1024 * 1024 * 1024 // 1 GB pre-compression
 const TARGET_COMPRESSED_SIZE_BYTES = 100 * 1024 * 1024
 const MAX_COMPRESSED_SIZE_BYTES = 250 * 1024 * 1024
-const MAX_PROXY_UPLOAD_SIZE_BYTES = 95 * 1024 * 1024
 
 type UploadPhase = 'idle' | 'preparing' | 'compressing' | 'uploading'
 
@@ -128,7 +129,11 @@ export function VideoUploadField({
           onProgress: setProgress,
         })
       } catch (directUploadError) {
-        if (processedVideo.size > MAX_PROXY_UPLOAD_SIZE_BYTES) {
+        // A network failure already went through the proxy on the same session.
+        if (
+          processedVideo.size > MAX_PROXY_UPLOAD_SIZE_BYTES ||
+          isManagedUploadNetworkError(directUploadError)
+        ) {
           throw directUploadError
         }
 
@@ -190,7 +195,7 @@ export function VideoUploadField({
       {value ? (
         <div className="min-w-0 space-y-2">
           <div className="relative min-w-0 overflow-hidden rounded-lg border border-border/60 bg-muted">
-            <video
+            <MediaVideo
               src={previewUrl ?? value}
               controls
               className="block aspect-video max-h-56 w-full max-w-full bg-black object-contain"

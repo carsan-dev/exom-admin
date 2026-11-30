@@ -6,6 +6,8 @@ import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { formatFeedbackDate, getFeedbackClientName } from '../feedback-format'
 import type { FeedbackItem } from '../types'
+import { MediaImage } from '@/components/media/media-image'
+import { MediaVideo } from '@/components/media/media-video'
 
 function getExpiredMediaLabel(item: FeedbackItem) {
   return item.media_type === 'VIDEO' ? 'El vídeo ya no está disponible' : 'La imagen ya no está disponible'
@@ -107,9 +109,9 @@ export function FeedbackDetailView({
         <div className={cn('min-w-0 overflow-hidden border border-border bg-background-secondary', isPane && !item.notes && 'xl:col-span-2')}>
           {item.media_url ? (
             item.media_type === 'IMAGE' ? (
-              <img src={item.media_url} alt="Feedback media" className="max-h-[400px] w-full object-contain" />
+              <MediaImage src={item.media_url} alt="Feedback media" className="max-h-[400px] w-full object-contain" />
             ) : (
-              <video src={item.media_url} controls className="max-h-[400px] w-full" />
+              <MediaVideo src={item.media_url} controls className="max-h-[400px] w-full" />
             )
           ) : (
             <div className="flex min-h-44 items-center justify-center px-6 py-10 text-center text-sm text-foreground-secondary">
